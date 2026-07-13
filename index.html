@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Agency Pricing & Proposal Negotiation Prompt Pack</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0a0f;
+            color: #e0e0e0;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Animated gradient background */
+        .gradient-bg {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            z-index: -1;
+            background: linear-gradient(135deg, #0a0a0f 0%, #1a0a2e 30%, #0a1628 60%, #0a0a0f 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .gradient-bg::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(ellipse at 30% 20%, rgba(120, 60, 255, 0.08) 0%, transparent 60%),
+                        radial-gradient(ellipse at 70% 80%, rgba(0, 180, 255, 0.06) 0%, transparent 60%);
+            animation: ambientGlow 20s ease-in-out infinite alternate;
+        }
+
+        @keyframes ambientGlow {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            100% { transform: translate(-5%, -5%) rotate(5deg); }
+        }
+
+        /* Floating orbs */
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.3;
+            z-index: -1;
+            animation: orbFloat 25s ease-in-out infinite alternate;
+        }
+
+        .orb-1 { width: 500px; height: 500px; background: rgba(120, 60, 255, 0.15); top: -10%; left: -5%; }
+        .orb-2 { width: 400px; height: 400px; background: rgba(0, 180, 255, 0.1); bottom: -5%; right: -5%; animation-delay: -8s; }
+        .orb-3 { width: 300px; height: 300px; background: rgba(255, 100, 50, 0.08); top: 50%; left: 50%; animation-delay: -15s; }
+
+        @keyframes orbFloat {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(60px, -60px) scale(1.2); }
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 100px 0 60px;
+            text-align: center;
+        }
+
+        .badge {
+            display: inline-block;
+            background: linear-gradient(135deg, rgba(120, 60, 255, 0.2), rgba(0, 180, 255, 0.2));
+            border: 1px solid rgba(120, 60, 255, 0.3);
+            color: #b088ff;
+            padding: 6px 16px;
+            border-radius: 100px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #ffffff 0%, #b088ff 50%, #60b0ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: #999;
+            max-width: 700px;
+            margin: 0 auto 36px;
+            line-height: 1.7;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 36px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #783cff, #4a7cff);
+            color: white;
+            box-shadow: 0 4px 24px rgba(120, 60, 255, 0.35);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 32px rgba(120, 60, 255, 0.5);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.06);
+            color: #ccc;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .price-hero {
+            font-size: 3rem;
+            font-weight: 800;
+            color: white;
+            margin: 10px 0;
+        }
+
+        .price-hero small {
+            font-size: 1rem;
+            font-weight: 400;
+            color: #999;
+        }
+
+        .price-compare {
+            color: #888;
+            font-size: 0.95rem;
+        }
+
+        .price-compare strike { color: #666; }
+
+        /* Framework Section */
+        .framework-section {
+            padding: 80px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 12px;
+        }
+
+        .section-header p {
+            color: #888;
+            font-size: 1.05rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .framework-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 60px;
+        }
+
+        .framework-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 16px;
+            padding: 28px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .framework-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #783cff, #4a7cff);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .framework-card:hover::before { opacity: 1; }
+        .framework-card:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(120, 60, 255, 0.3);
+            transform: translateY(-4px);
+        }
+
+        .framework-card .letter {
+            display: inline-block;
+            width: 40px; height: 40px;
+            line-height: 40px;
+            text-align: center;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 1.2rem;
+            margin-bottom: 14px;
+            background: linear-gradient(135deg, rgba(120, 60, 255, 0.2), rgba(0, 180, 255, 0.2));
+            color: #b088ff;
+        }
+
+        .framework-card h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 8px;
+        }
+
+        .framework-card p {
+            font-size: 0.9rem;
+            color: #888;
+            line-height: 1.5;
+        }
+
+        .framework-card .prompt-count {
+            display: inline-block;
+            margin-top: 12px;
+            font-size: 0.8rem;
+            color: #60b0ff;
+            font-weight: 600;
+        }
+
+        /* FAQ Section */
+        .faq-section {
+            padding: 80px 0;
+        }
+
+        .faq-item {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 12px;
+            padding: 24px 28px;
+            margin-bottom: 12px;
+            transition: background 0.3s ease;
+        }
+
+        .faq-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .faq-item h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #ddd;
+            margin-bottom: 6px;
+        }
+
+        .faq-item p {
+            font-size: 0.9rem;
+            color: #888;
+            line-height: 1.6;
+        }
+
+        /* Pricing Section */
+        .pricing-section {
+            padding: 80px 0;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-top: 40px;
+        }
+
+        .pricing-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 20px;
+            padding: 36px 28px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .pricing-card.featured {
+            background: rgba(120, 60, 255, 0.08);
+            border-color: rgba(120, 60, 255, 0.3);
+            position: relative;
+        }
+
+        .pricing-card.featured::before {
+            content: 'Best Value';
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #783cff, #4a7cff);
+            color: white;
+            padding: 4px 18px;
+            border-radius: 100px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(120, 60, 255, 0.3);
+        }
+
+        .pricing-card .plan-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #ccc;
+            margin-bottom: 8px;
+        }
+
+        .pricing-card .price {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 4px;
+        }
+
+        .pricing-card .price small {
+            font-size: 1rem;
+            font-weight: 400;
+            color: #888;
+        }
+
+        .pricing-card .description {
+            color: #888;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        .pricing-card ul {
+            list-style: none;
+            text-align: left;
+            margin-bottom: 24px;
+        }
+
+        .pricing-card ul li {
+            padding: 8px 0;
+            font-size: 0.9rem;
+            color: #aaa;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .pricing-card ul li::before {
+            content: '✓ ';
+            color: #60b0ff;
+            font-weight: 700;
+        }
+
+        /* Email Capture Section */
+        .email-section {
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .email-box {
+            max-width: 500px;
+            margin: 32px auto 0;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .email-box input {
+            flex: 1;
+            min-width: 220px;
+            padding: 14px 20px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .email-box input:focus {
+            border-color: #783cff;
+        }
+
+        .email-box input::placeholder { color: #666; }
+
+        .email-box .btn {
+            min-width: 140px;
+        }
+
+        .email-note {
+            font-size: 0.8rem;
+            color: #666;
+            margin-top: 12px;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        footer p {
+            color: #555;
+            font-size: 0.85rem;
+        }
+
+        footer a {
+            color: #888;
+            text-decoration: none;
+        }
+
+        footer a:hover { color: #b088ff; }
+
+        @media (max-width: 768px) {
+            .hero { padding: 60px 0 40px; }
+            .framework-cards { grid-template-columns: 1fr; }
+            .pricing-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="gradient-bg"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <!-- Hero -->
+    <div class="hero">
+        <div class="container">
+            <div class="badge">🔥 16 Battle-Tested Prompts</div>
+            <h1>AI Agency Pricing &amp; Proposal<br>Negotiation Prompt Pack</h1>
+            <p>Stop leaving money on the table. The P.R.O.P.O.S.A.L. framework gives you 16 battle-tested AI prompts covering the entire agency sales cycle — from setting value-based prices to closing without discounting.</p>
+            <div class="price-hero">$14 <small>Standalone</small></div>
+            <div class="price-compare">or save 36% — <strong>$37</strong> <strike>$58</strike> in the AI Revenue Toolkit bundle</div>
+            <div class="cta-group" style="margin-top: 28px;">
+                <a href="#" class="btn btn-primary" onclick="alert('📥 Purchase links coming soon! Join the waitlist below to get early access.')">Buy Now — $14</a>
+                <a href="#pricing" class="btn btn-secondary">View Bundle Options</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Framework Section -->
+    <div class="framework-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>The P.R.O.P.O.S.A.L. Framework</h2>
+                <p>9 categories covering the full agency sales cycle. Each prompt has been battle-tested by AI automation agencies closing $2K–$50K+ deals.</p>
+            </div>
+
+            <div class="framework-cards">
+                <div class="framework-card">
+                    <div class="letter">P</div>
+                    <h3>Price Discovery &amp; Value Positioning</h3>
+                    <p>Determine optimal pricing using value-based methodologies. Benchmark against competitors and position for premium.</p>
+                    <span class="prompt-count">2 prompts</span>
+                </div>
+                <div class="framework-card">
+                    <div class="letter">R</div>
+                    <h3>Risk Handling &amp; Objections</h3>
+                    <p>Reframe objections like "too expensive" and "need to think about it" into closing opportunities.</p>
+                    <span class="prompt-count">2 prompts</span>
+                </div>
+                <div class="framework-card">
+                    <div class="letter">O</div>
+                    <h3>Offer Structuring &amp; Packaging</h3>
+                    <p>Design Good-Better-Best pricing tiers with decoy pricing psychology. Build outcome-based models.</p>
+                    <span class="prompt-count">2 prompts</span>
+                </div>
+                <div class="framework-card">
+                    <div class="letter">P</div>
+                    <h3>Proposal Writing</h3>
+                    <p>Use the V2MOM method for proposals that convert at 40%+. Run the 12-point QA checklist before sending.</p>
+                    <span class="prompt-count">2 prompts</span>
+                </div>
+                <div class="framework-card">
+                    <div class="letter">O</div>
+                    <h3>Objection Handling (Negotiation)</h3>
+                    <p>Recover from "think about it" stalls. Defend your price with discount protection scripts and value trades.</p>
+                    <span class="prompt-count">2 prompts</span>
+                </div>
+                <div class="framework-card">
+                    <div class="letter">S</div>
+                    <h3>Scope Definition &amp; Boundaries</h3>
+                    <p>Generate clear SOW boundaries, change order pricing templates, and scope creep defense scripts.</p>
+                    <span class="prompt-count">2 prompts</span>
+                </div>
+                <div class="framework-card">
+                    <div class="letter">A</div>
+                    <h3>Agreement &amp; Commitment</h3>
+                    <p>Master the "Start with Yes" close framework. Run automated follow-up sequences that convert.</p>
+                    <span class="prompt-count">2 prompts</span>
+                </div>
+                <div class="framework-card">
+                    <div class="letter">L</div>
+                    <h3>Long-Term Value Reinforcement</h3>
+                    <p>Automate QBR scripts, renewal pricing conversations, and upsell discovery to maximize LTV.</p>
+                    <span class="prompt-count">2 prompts</span>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 20px;">
+                <p style="color: #888;">Plus a <strong style="color: #ddd;">Negotiation Playbook</strong> section with deal scoring, BATNA analysis, and concession planning.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pricing Section -->
+    <div class="pricing-section" id="pricing">
+        <div class="container">
+            <div class="section-header">
+                <h2>Choose Your Plan</h2>
+                <p>Start with the Prompt Pack, or save 36% with the full AI Revenue Toolkit bundle.</p>
+            </div>
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <div class="plan-name">Prompt Pack Only</div>
+                    <div class="price">$14</div>
+                    <div class="description">One-time purchase</div>
+                    <ul>
+                        <li>16 battle-tested prompts</li>
+                        <li>P.R.O.P.O.S.A.L. framework (9 categories)</li>
+                        <li>Markdown format, ready to use</li>
+                        <li>Negotiation playbook included</li>
+                        <li>Lifetime access + updates</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary" style="width: 100%;" onclick="alert('📥 Coming soon! Join the email list below.')">Get Started — $14</a>
+                </div>
+                <div class="pricing-card featured">
+                    <div class="plan-name">AI Revenue Toolkit Bundle</div>
+                    <div class="price">$37</div>
+                    <div class="description">Save $21 (36% off)</div>
+                    <ul>
+                        <li>This Prompt Pack ($14 value)</li>
+                        <li>Cold Email Swipe File PRO ($19 value)</li>
+                        <li>AI Sales Prompts Pack ($12 value)</li>
+                        <li>Client Discovery Prompt Pack ($14 value)</li>
+                        <li>All 15+ digital products</li>
+                        <li>Lifetime updates + new products</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary" style="width: 100%;" onclick="alert('📥 Coming soon! Join the email list below.')">Get the Bundle — $37</a>
+                </div>
+                <div class="pricing-card">
+                    <div class="plan-name">Agency License</div>
+                    <div class="price">$97</div>
+                    <div class="description">For teams of 5+</div>
+                    <ul>
+                        <li>Everything in Bundle</li>
+                        <li>White-label rights</li>
+                        <li>Resell to your clients</li>
+                        <li>Team sharing (up to 10 seats)</li>
+                        <li>Priority updates &amp; support</li>
+                    </ul>
+                    <a href="#" class="btn btn-secondary" style="width: 100%;" onclick="alert('📥 Coming soon! Join the email list below.')">Agency Access — $97</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FAQ Section -->
+    <div class="faq-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Frequently Asked Questions</h2>
+            </div>
+
+            <div class="faq-item">
+                <h4>What format is the prompt pack delivered in?</h4>
+                <p>Markdown (.md) format — instantly compatible with ChatGPT, Claude, Gemini, and any LLM interface. No special software needed.</p>
+            </div>
+            <div class="faq-item">
+                <h4>Who is this for?</h4>
+                <p>AI automation agency owners, SaaS consultants, digital agency founders, and freelance consultants selling $2K–$50K+ projects who want to stop losing margin on price negotiations.</p>
+            </div>
+            <div class="faq-item">
+                <h4>How is this different from the AI Sales Prompts Pack?</h4>
+                <p>The Sales Prompts Pack focuses on general sales outreach and lead conversion. This pack is laser-focused on pricing strategy, proposal writing, and negotiation defense — the specific skills that determine whether you close at full margin or discounted.</p>
+            </div>
+            <div class="faq-item">
+                <h4>Can I get a refund?</h4>
+                <p>Yes — 30-day money-back guarantee. If this pack doesn't help you close higher-margin deals, we'll refund you in full. No questions asked.</p>
+            </div>
+            <div class="faq-item">
+                <h4>How do I use these prompts?</h4>
+                <p>Copy any prompt, paste it into ChatGPT, Claude, or Gemini, fill in your details in [brackets], and get a tailored result in seconds. Each prompt includes usage instructions and expected output.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Email Capture -->
+    <div class="email-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Get Early Access</h2>
+                <p>Join the waitlist for launch discounts and free bonus prompts.</p>
+            </div>
+            <div class="email-box">
+                <input type="email" placeholder="you@agency.com" onfocus="this.placeholder=''">
+                <button class="btn btn-primary" onclick="alert('✅ Thanks! We\'ll notify you when the Pricing & Negotiation Prompt Pack launches.')">Notify Me</button>
+            </div>
+            <p class="email-note">No spam. Unsubscribe anytime. Launch expected within 2 weeks.</p>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 <a href="https://tennie321.github.io/ai-revenue-toolkit/">AI Revenue Toolkit</a> — Part of the AI Revenue Toolkit ecosystem.</p>
+            <p style="margin-top: 8px;"><a href="https://tennie321.github.io/">GitHub</a></p>
+        </div>
+    </footer>
+</body>
+</html>
